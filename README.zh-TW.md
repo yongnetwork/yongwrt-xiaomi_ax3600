@@ -1,4 +1,4 @@
-![Yongwrt NSS for Xiaomi AX3600](https://www.getpicion.com/wp-content/uploads/2025/11/%E5%B0%8F%E7%B1%B3AX3600-uboot-1024x576.png)
+![Yongwrt NSS for Xiaomi AX3600](https://www.getpicion.com/wp-content/uploads/2026/12/image-9.png)
 
 # Yongwrt NSS for Xiaomi AX3600
 
