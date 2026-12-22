@@ -76,6 +76,7 @@ prpl,haze)
 	;;
 redmi,ax6|\
 xiaomi,ax3600|\
+xiaomi,ax3600-stock|\
 xiaomi,ax9000)
 	ubootenv_add_mtd "0:appsblenv" "0x0" "0x10000" "0x20000"
 	ubootenv_add_sys_mtd "bdata" "0x0" "0x10000" "0x20000"

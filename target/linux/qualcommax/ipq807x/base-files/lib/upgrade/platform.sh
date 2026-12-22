@@ -281,6 +281,32 @@ platform_do_upgrade() {
 	tplink,eap660hd-v1)
 		tplink_do_upgrade "$1"
 		;;
+	xiaomi,ax3600-stock)
+		part_num="$(fw_printenv -n flag_boot_rootfs)"
+		# Single big "rootfs" written by a custom U-Boot's partition
+		# table: there is no rootfs_1 to switch to, so always use rootfs.
+		[ -n "$(find_mtd_index rootfs_1)" ] || part_num=0
+		if [ "$part_num" = "1" ]; then
+			CI_UBIPART="rootfs_1"
+			target_num=1
+			# Reset the fail flag of the partition being written, or
+			# the bootloader skips it
+			fw_setenv flag_try_sys2_failed 0
+		else
+			CI_UBIPART="rootfs"
+			target_num=0
+			fw_setenv flag_try_sys1_failed 0
+		fi
+
+		# Tell uboot to switch partition
+		fw_setenv flag_boot_rootfs "$target_num"
+		fw_setenv flag_last_success "$target_num"
+
+		# Reset success flag
+		fw_setenv flag_boot_success 0
+
+		nand_do_upgrade "$1"
+		;;
 	yuncore,ax880)
 		active="$(fw_printenv -n active)"
 		if [ "$active" -eq "1" ]; then

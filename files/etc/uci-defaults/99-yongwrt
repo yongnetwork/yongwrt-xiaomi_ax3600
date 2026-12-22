@@ -1,0 +1,17 @@
+#!/bin/sh
+# Applied once: the marker survives a settings-preserving sysupgrade, so a
+# user's own values are not reset by the next image.
+[ "$(uci -q get system.@system[0].yongwrt_defaults)" = 1 ] && exit 0
+
+uci -q batch <<-EOT
+	set system.@system[0].timezone='CST-8'
+	set system.@system[0].zonename='Asia/Shanghai'
+	delete system.ntp.server
+	add_list system.ntp.server='ntp.aliyun.com'
+	add_list system.ntp.server='ntp.tencent.com'
+	add_list system.ntp.server='ntp.ntsc.ac.cn'
+	set system.@system[0].yongwrt_defaults='1'
+	commit system
+EOT
+
+exit 0
