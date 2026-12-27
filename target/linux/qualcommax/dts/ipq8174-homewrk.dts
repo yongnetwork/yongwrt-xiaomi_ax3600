@@ -8,6 +8,18 @@
 	model = "Linksys HomeWRK";
 	compatible = "linksys,homewrk", "qcom,ipq8074";
 
+	/*
+	 * U-Boot replaces the children of the partitions node before it starts
+	 * Linux, which drops the devinfo cells below. It also writes the factory
+	 * MAC addresses into the nodes these aliases name.
+	 */
+	aliases {
+		ethernet1 = &swport2;
+		ethernet2 = &swport3;
+		ethernet3 = &swport4;
+		ethernet4 = &swport5;
+	};
+
 	chosen {
 		bootargs-append = " root=/dev/ubiblock0_1";
 	};

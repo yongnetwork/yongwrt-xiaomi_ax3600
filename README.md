@@ -16,6 +16,7 @@
 
 - 固件只能配合教程里的 Yongwrt U-Boot 和大分区表使用：先在原厂系统里用 SSH 刷 U-Boot,再在 U-Boot 网页刷分区表和固件。
 - 这是 OpenWrt 主线开发版，不是正式版，长期稳定性还没验证。求稳请用官方 ImmortalWrt 25.12.2(同一个 U-Boot 也能刷)。
+- **2026-12-27 版还没在 AX3600 真机上刷过**(和 12-22 版相比只换了软件源和两个软件包)。想用实测过的，请下载 [2026-12-22 版](https://github.com/yongnetwork/yongwrt-xiaomi_ax3600/releases/tag/nss-20261222)。
 - 从官方版换到本固件，或者换回去，请在 U-Boot 网页刷，不要保留配置。
 - 进 U-Boot 网页：拔电，按住 reset 插电，灯闪约 3 秒后松开，电脑设固定 IP 192.168.1.2,打开 http://192.168.1.1 。
 
@@ -40,6 +41,7 @@
 - **默认无线**:`files/etc/config/wireless` 预设三个频段(5G 160 MHz、2.4G、IoT),都默认关闭、没有密码。
 - **默认设置**:`files/etc/uci-defaults/99-yongwrt` 把时区设成上海，用国内 NTP 服务器。主机名 Yongwrt。
 - **U-Boot 环境变量、灯、网口、bootcount**:`xiaomi,ax3600-stock` 沿用 AX3600 的设置。
+- **软件源**(2026-12-27 起):默认用 ImmortalWrt snapshots 的北京大学镜像，内置 ImmortalWrt 签名公钥，可以在线安装 PassWall、OpenClash、HomeProxy 等更多插件。`dnsmasq` 换成 `dnsmasq-full`,`ip-tiny` 换成 `ip-full`,否则其中一些装不上。不要"全部升级",只装需要的插件。内存只有 512 MB，不建议装 Docker。
 - **内核模块源**:新增 `CONFIG_KMODS_REPO` 选项，镜像里的 kmods 源指向自建仓库，见下文。
 - **feeds**:`feeds.conf.default` 锁定到当时编译用的提交(luci 和 nss-packages 用参考仓库作者的分支)。
 
@@ -50,6 +52,7 @@
 - U-Boot 网页刷分区表和固件、启动、两路主无线发射、电脑到路由器有线 940 / 915 Mbit/s、在系统里保留配置升级，全部通过。
 - NSS 已接管两路主无线和 IoT 无线;转发时 CPU 几乎空闲。
 - 在线安装内核模块(`apk update`、模拟安装)正常。
+- 2026-12-27 版：只在电脑上核对了镜像，并模拟安装了 200 个 LuCI 插件、协议和主题(188 个可以装)。同样的改动在 Linksys HomeWRK 真机上测试通过，**AX3600 真机还没测**。
 - 还没测：长时间稳定性。
 
 和官方 ImmortalWrt 25.12.2 对比(中国移动 300M/50M,WAN 接主路由，安卓 17 插电,speedtest.cn,单位 Mbps,下载 / 上传):

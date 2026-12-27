@@ -40,6 +40,7 @@ The first 10 MiB (SBL, TZ, ART calibration and so on) stay as shipped; only the 
 - **Default wireless**: `files/etc/config/wireless` presets all three radios (5G at 160 MHz, 2.4G, IoT), all off and without a password.
 - **Defaults**: `files/etc/uci-defaults/99-yongwrt` sets the Asia/Shanghai time zone and Chinese NTP servers. Hostname is Yongwrt.
 - **U-Boot environment, LEDs, ports, bootcount**: `xiaomi,ax3600-stock` reuses the AX3600 settings.
+- **Package source** (since 2026-12-27): ImmortalWrt snapshots through the Peking University mirror, with the ImmortalWrt signing key included, so PassWall, OpenClash, HomeProxy and many more apps can be installed online. `dnsmasq-full` and `ip-full` replace the small versions, which some of these apps conflict with. Do not upgrade all packages at once. With 512 MB of RAM, Docker is not recommended. Outside China you can replace `https://mirrors.pku.edu.cn/immortalwrt` with `https://downloads.immortalwrt.org` in `/etc/apk/repositories.d/distfeeds.list`.
 - **Kernel module feed**: a new `CONFIG_KMODS_REPO` option points the image's kmods feed at a self-hosted repository, see below.
 - **Feeds**: `feeds.conf.default` is pinned to the commits used for the build (luci and nss-packages come from the reference author's branches).
 
@@ -50,6 +51,7 @@ Flashed and tested on real hardware, 2026-12-21 to 12-22:
 - Flashing the partition table and firmware in the U-Boot web page, booting, both main radios broadcasting, wired PC↔router 940 / 915 Mbit/s and in-system upgrade with settings kept all passed.
 - NSS handles both main radios and the IoT radio; the CPU stays almost idle while forwarding.
 - Installing kernel modules online (`apk update`, simulated install) works.
+- The 2026-12-27 build was only checked on a PC: the image was inspected and installing 200 LuCI apps, protocols and themes was simulated (188 can be installed). The same change passed on a real Linksys HomeWRK, but **this build has not been flashed on an AX3600 yet**. The [2026-12-22 build](https://github.com/yongnetwork/yongwrt-xiaomi_ax3600/releases/tag/nss-20261222) is the tested one.
 - Not yet tested: long-term stability.
 
 Compared with official ImmortalWrt 25.12.2 (China Mobile 300M/50M, WAN behind the main router, Android 17 phone on charge, speedtest.cn, Mbps download / upload):
